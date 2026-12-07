@@ -26,7 +26,15 @@ cultural knowledge — and control, permission by permission, what may be done w
 ```bash
 npm install
 npm run dev        # http://localhost:3000
+npm run dev:clean  # clears .next first, use after switching branches or builds
 ```
+
+> **Do not run `npm run build` while the dev server is running.** Both write to `.next`, and the
+> production build replaces the chunk manifest the dev server is serving — the page then loads but
+> its CSS/JS 404. Stop the dev server first, or run `npm run dev:clean` to recover.
+
+For a production preview, use `npm run build && npm start` **without** a dev server on the same
+port.
 
 The app runs **without any configuration** in preview mode: submissions are stored in the browser
 (`localStorage`) so you can walk through the whole flow end to end — submit a piece, then open
