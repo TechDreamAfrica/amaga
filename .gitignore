@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+.env*.local
+.env
+dist/
+*.log
+.DS_Store
+firebase-debug.log
+functions/node_modules/

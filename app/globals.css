@@ -1,0 +1,12 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+body { @apply bg-white text-ink antialiased; }
+:focus-visible { outline: 3px solid #E9B44C; outline-offset: 2px; }
+input, select, textarea { @apply w-full rounded-md border border-slate-300 bg-white px-3 py-2.5 text-[15px] text-ink placeholder:text-slate-400; }
+input:focus, select:focus, textarea:focus { @apply border-navy outline-none ring-2 ring-gold/60; }
+label { @apply block text-sm font-semibold text-navy mb-1.5; }
+.field-hint { @apply mt-1 text-xs text-slate-500; }
+.field-error { @apply mt-1 text-xs font-medium text-ghana-red; }
