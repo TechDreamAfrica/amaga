@@ -46,7 +46,9 @@
   }
 }
 
-@layer utilities {
+/* Component classes live in the components layer so Tailwind utilities
+   (padding, font size, width) can always override them predictably. */
+@layer components {
   .container-page {
     @apply mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8;
   }

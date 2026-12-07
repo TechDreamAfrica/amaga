@@ -514,6 +514,7 @@ export async function updateSubmissionStatus(
       rows[idx] = {
         ...rows[idx],
         submission_status: status,
+        dataset_scope: status === "Withdrawn" ? "reference_only" : rows[idx].dataset_scope,
         updated_at: new Date().toISOString(),
         flags: { ...rows[idx].flags, ...(flags ?? {}) },
       };
@@ -563,6 +564,7 @@ export async function addReview(
         },
         dataset_scope:
           review.review_status === "Approved" &&
+          review.rights_review === "clear" &&
           rows[idx].permissions.ai_training_permission &&
           rows[idx].permissions.ownership_declaration &&
           rows[idx].permissions.third_party_rights_status === "original"
