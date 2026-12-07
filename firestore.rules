@@ -1,0 +1,35 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null && request.auth.token.admin == true;
+    }
+    function isOwner(contributorId) {
+      return request.auth != null && request.auth.uid == contributorId;
+    }
+    // Contributors can create their own record; only admins read all.
+    match /contributors/{id} {
+      allow create: if request.auth != null && request.resource.data.contributor_id == request.auth.uid;
+      allow read: if isAdmin() || isOwner(resource.data.contributor_id);
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+    // Submissions: create with status Received only (never auto-approved).
+    match /submissions/{id} {
+      allow create: if request.auth != null
+        && request.resource.data.submission_status == "Received";
+      allow read: if isAdmin();
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+    // Permissions are immutable once written (consent evidence).
+    match /permissions/{id} {
+      allow create: if request.auth != null;
+      allow read: if isAdmin();
+      allow update, delete: if false;
+    }
+    match /reviews/{id} {
+      allow read, write: if isAdmin();
+    }
+  }
+}
